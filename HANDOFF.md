@@ -8,15 +8,15 @@
 - 主流程已改为纯英选汉四选一：连续答对 2/3 次掌握、错误入错题本并按 K 题回流、错题重刷按设置移出、形近与中文歧义过滤干扰项。
 - 已实现四 Tab（刷词 / 错题本 / 词库 / 统计与设置）、SAF/粘贴导入与预览、主题/字号/答题参数设置、SQLite v2 进度与自定义词书存储。
 - 已新增 `.github/workflows/build-apk.yml`：JDK 17 + Gradle 8.9 + Android SDK 35 + build-tools 35.0.0，重建词库、跑校验/单测、打 Release 签名 APK 并上传 Artifact。
+- 仓库已推送至私有 GitHub 仓库 `https://github.com/xingyutan42/WordPick`（`main` 分支），云端工作流全绿通过，产物已下载至 `outputs/app-release.apk`（13,021,949 字节，约 12.42 MiB）。
 
 ## 验证状态
 - 本机 `python scripts/verify.py` 通过（含 `tests/test_word_assets.py` 5 项词库断言）。
-- 本机无 JDK/Android SDK/Gradle，按用户要求未进行本地 Kotlin 编译、单测或 APK 构建；GitHub Actions 尚未由用户推送触发。
-- Kotlin 代码做过源码级静态检查，但仍需以首次 GitHub Actions 运行结果为准。
+- GitHub Actions `Build WordPick APK` run `49581555580` 全绿：词库重建、结构校验、Android 单测（19 项）和 Release APK 构建上传均成功。
+- 已下载 `WordPick-release-apk` Artifact 并校验 APK ZIP 完整性（含 `AndroidManifest.xml`、DEX 与 v1 签名文件）。
 
 ## 下一步动作
-- [ ] 用户将仓库推送到 GitHub，触发 `Build WordPick APK` 工作流并下载 `WordPick-release-apk` Artifact。
-- [ ] 若云端构建暴露 Kotlin/Compose 编译错误，按 Actions 日志修复后重试。
+- [ ] 通过 `gradle` 包装或 CI 迭代完善 Node 20 action 升级提示（`actions/checkout`、`setup-java`、`upload-artifact`、`setup-gradle`）。
 - [ ] 按需在真机验证四选一交互、错题回流、SAF 导入和设置持久化。
 
 ## 已知阻塞/注意
