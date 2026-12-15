@@ -70,15 +70,15 @@ fun SettingsPanel(vm: FeedViewModel, foreground: Color, secondary: Color) {
                 Text("答对后自动下一题：${"%.1f".format(vm.autoNextDelayMs / 1000f)} 秒", color = secondary, fontSize = 12.sp)
                 Slider(
                     value = vm.autoNextDelayMs.toFloat(),
-                    onValueChange = { vm.setAutoNextDelayMs(it.toLong()) },
+                    onValueChange = { vm.updateAutoNextDelayMs(it.toLong()) },
                     valueRange = 500f..3000f,
                     steps = 24
                 )
-                PanelChoice("新词连续答对", listOf("2 次" to 2, "3 次" to 3), vm.masteryStreak, { vm.setMasteryStreak(it) }, foreground, secondary)
-                PanelChoice("错题回流间隔", (2..8).map { "$it 题" to it }, vm.reinsertionDistance, { vm.setReinsertionDistance(it) }, foreground, secondary)
-                PanelChoice("字体大小", listOf("0.85×" to 0.85f, "1.0×" to 1f, "1.15×" to 1.15f, "1.3×" to 1.3f, "1.45×" to 1.45f), vm.fontScale, { vm.setFontScale(it) }, foreground, secondary)
-                PanelChoice("主题", listOf("跟随系统" to "system", "浅色" to "light", "深色" to "dark"), vm.themeMode, { vm.setThemeMode(it) }, foreground, secondary)
-                PanelChoice("错题本自动移出", listOf("答对 1 次" to "once", "连续答对 2 次" to "streak", "仅手动" to "manual"), vm.wrongBookRemovalMode, { vm.setWrongBookRemovalMode(it) }, foreground, secondary)
+                PanelChoice("新词连续答对", listOf("2 次" to 2, "3 次" to 3), vm.masteryStreak, { vm.updateMasteryStreak(it) }, foreground, secondary)
+                PanelChoice("错题回流间隔", (2..8).map { "$it 题" to it }, vm.reinsertionDistance, { vm.updateReinsertionDistance(it) }, foreground, secondary)
+                PanelChoice("字体大小", listOf("0.85×" to 0.85f, "1.0×" to 1f, "1.15×" to 1.15f, "1.3×" to 1.3f, "1.45×" to 1.45f), vm.fontScale, { vm.updateFontScale(it) }, foreground, secondary)
+                PanelChoice("主题", listOf("跟随系统" to "system", "浅色" to "light", "深色" to "dark"), vm.themeMode, { vm.updateThemeMode(it) }, foreground, secondary)
+                PanelChoice("错题本自动移出", listOf("答对 1 次" to "once", "连续答对 2 次" to "streak", "仅手动" to "manual"), vm.wrongBookRemovalMode, { vm.updateWrongBookRemovalMode(it) }, foreground, secondary)
                 PanelChoice("选择要重置的词书", vm.banks.map { it.name to it.id }, resetTarget, { resetTarget = it }, foreground, secondary)
                 PanelAction("重置被选词书学习进度", foreground) { confirmReset = true }
             }

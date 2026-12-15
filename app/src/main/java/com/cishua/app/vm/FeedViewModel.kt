@@ -192,42 +192,42 @@ class FeedViewModel(private val app: Context) {
         prefs.edit().putInt("auto_next_delay_ms", autoNextDelayMs.toInt()).apply()
     }
 
-    fun setAutoNextDelayMs(value: Long) = changeAutoNextDelay(value)
+    fun updateAutoNextDelayMs(value: Long) = changeAutoNextDelay(value)
 
     fun changeMasteryStreak(value: Int) {
         masteryStreak = if (value == 3) 3 else 2
         prefs.edit().putInt("mastery_streak", masteryStreak).apply()
     }
 
-    fun setMasteryStreak(value: Int) = changeMasteryStreak(value)
+    fun updateMasteryStreak(value: Int) = changeMasteryStreak(value)
 
     fun changeReinsertionDistance(value: Int) {
         reinsertionDistance = value.coerceIn(2, 8)
         prefs.edit().putInt("reinsertion_distance", reinsertionDistance).apply()
     }
 
-    fun setReinsertionDistance(value: Int) = changeReinsertionDistance(value)
+    fun updateReinsertionDistance(value: Int) = changeReinsertionDistance(value)
 
     fun changeWrongBookRemovalMode(value: String) {
         wrongBookRemovalMode = value.takeIf { it in setOf("once", "streak", "manual") } ?: "once"
         prefs.edit().putString("wrongbook_removal_mode", wrongBookRemovalMode).apply()
     }
 
-    fun setWrongBookRemovalMode(value: String) = changeWrongBookRemovalMode(value)
+    fun updateWrongBookRemovalMode(value: String) = changeWrongBookRemovalMode(value)
 
     fun changeFontScale(value: Float) {
         fontScale = listOf(0.85f, 1f, 1.15f, 1.3f, 1.45f).minBy { kotlin.math.abs(it - value) }
         prefs.edit().putFloat("font_scale", fontScale).apply()
     }
 
-    fun setFontScale(value: Float) = changeFontScale(value)
+    fun updateFontScale(value: Float) = changeFontScale(value)
 
     fun changeThemeMode(value: String) {
         themeMode = value.takeIf { it in setOf("system", "light", "dark") } ?: "system"
         prefs.edit().putString("theme_mode", themeMode).apply()
     }
 
-    fun setThemeMode(value: String) = changeThemeMode(value)
+    fun updateThemeMode(value: String) = changeThemeMode(value)
 
     fun resetBank(id: String = bankId) {
         store.resetBank(id)
