@@ -103,7 +103,8 @@ class WordEngineTest {
             QuizChoice("garden", "花园", 0.0)
         )
         val options = WordEngine.buildQuizOptions("cancel", "取消", pool, Random(8))
-        assertFalse(options.options.any { it.contains("取消") })
+        val distractors = options.options.filterIndexed { index, _ -> index != options.correctIndex }
+        assertFalse(distractors.any { it.contains("取消") })
         assertTrue(options.options.contains("小跑") || options.options.contains("癌症"))
         assertEquals("取消", options.options[options.correctIndex])
     }
